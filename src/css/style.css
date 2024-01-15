@@ -1,0 +1,69 @@
+body {
+  margin: 0;
+  overflow: hidden;
+  color: #292f36;
+}
+
+#desktop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url(../img/background.jpg);
+  background-size: cover;
+  background-position: center;
+}
+
+.window {
+  position: absolute;
+  border: 1px solid #8f7a6e;
+  background-color: #faf5f1;
+  box-shadow: 0 0 10px #8f7a6e;
+  z-index: 1;
+  min-height: 200px;
+  min-width: 250px;
+  text-align: center;
+}
+
+.window-bar {
+  background-color: #e0dbd8;
+  color: #292f36;
+  font-weight: bold;
+  padding: 5px;
+  cursor: move;
+  user-select: none;
+  display: flex;
+  justify-content: space-between;
+}
+
+.close-button {
+  cursor: pointer;
+  color: #faf5f1;
+  background-color: #a41f13;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+.close-button:hover {
+  background-color: red;
+}
+
+.icon-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: radial-gradient(circle, #8f7a6e, #8f706e);
+
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+}
+
+.icon {
+  display: inline-block;
+  margin: 10px;
+  cursor: pointer;
+  color: #faf5f1;
+}
