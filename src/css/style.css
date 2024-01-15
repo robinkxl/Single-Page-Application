@@ -2,7 +2,7 @@ body {
   font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
   margin: 0;
   overflow: hidden;
-  color: #292f36;
+  color: black;
 }
 
 #desktop {
@@ -18,18 +18,17 @@ body {
 
 .window {
   position: absolute;
-  border: 1px solid #8f7a6e;
+  border: 1px solid #6563FF;
   background-color: #faf5f1;
-  box-shadow: 0 0 10px #8f7a6e;
   z-index: 1;
   min-height: 200px;
-  min-width: 250px;
+  min-width: 300px;
   text-align: center;
 }
 
 .window-bar {
-  background-color: #e0dbd8;
-  color: #292f36;
+  background-color: #CCCCFF;
+  color: #330066;
   font-weight: bold;
   padding: 5px;
   cursor: move;
@@ -55,7 +54,7 @@ body {
   bottom: 0;
   left: 0;
   right: 0;
-  background: radial-gradient(circle, #8f7a6e, #59473c);
+  background-color: #330066;
   display: flex;
   justify-content: center;
   padding: 5px;
@@ -63,11 +62,12 @@ body {
 }
 
 .icon {
-  /* display: inline-block; */
   display: flex;
   flex-direction: column;
   align-items: center;
   margin: 7px;
+  padding-left: 35px;
+  padding-right: 35px;
   cursor: pointer;
   color: #faf5f1;
   text-decoration: none;
@@ -80,9 +80,8 @@ body {
 
 .tooltip {
   position: absolute;
-  background-color: #e0dbd8;
-  color: #8f7a6e;
-  padding: 5px;
-  border-radius: 5px;
+  background-color: #CCCCFF;
+  color: #330066;
+  padding: 3px;
   z-index: 1000;
 }

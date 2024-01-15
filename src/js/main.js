@@ -86,16 +86,21 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Example: Creating windows on desktop
+  // Create window applications on desktop
 
-  const app1Icon = createIcon("Application 1", "../img/memorygame.png");
-  app1Icon.addEventListener("click", function () {
-    createWindow("Application 1", "Some Window App");
+  const memoryGameIcon = createIcon("Memory Game", "../img/memorygame.png");
+  memoryGameIcon.addEventListener("click", function () {
+    createWindow("Memory Game", "HTML structure of memory game");
   });
 
-  const app2Icon = createIcon("Application 2", "../img/messages.png");
-  app2Icon.addEventListener("click", function () {
-    createWindow("Application 2", "Another Window App");
+  const messagesIcon = createIcon("Messages", "../img/messages.png");
+  messagesIcon.addEventListener("click", function () {
+    createWindow("Messages", "HTML structure of messages");
+  });
+
+  const quizIcon = createIcon("Quiz", "../img/quiz.png");
+  quizIcon.addEventListener("click", function () {
+    createWindow("Quiz", "HTML structure of quiz");
   });
 
   function createIcon(title, iconSrc) {
