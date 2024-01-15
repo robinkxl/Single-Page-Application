@@ -88,23 +88,63 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Example: Creating windows on desktop
 
-  const app1Icon = createIcon("Application 1");
+  const app1Icon = createIcon("Application 1", "../img/memorygame.png");
   app1Icon.addEventListener("click", function () {
     createWindow("Application 1", "Some Window App");
   });
 
-  const app2Icon = createIcon("Application 2");
+  const app2Icon = createIcon("Application 2", "../img/messages.png");
   app2Icon.addEventListener("click", function () {
     createWindow("Application 2", "Another Window App");
   });
 
-  function createIcon (title) {
+  function createIcon(title, iconSrc) {
     const icon = document.createElement("div");
     icon.className = "icon";
-    icon.textContent = title;
+
+    const iconImage = document.createElement("img");
+    iconImage.src = iconSrc;
+    icon.appendChild(iconImage);
+
+    // Add title as a data attribute for tooltip
+    icon.setAttribute("data-title", title);
 
     iconBar.appendChild(icon);
 
+    // Add event listener to show tooltip on hover
+    icon.addEventListener("mouseenter", function () {
+        showTooltip(icon);
+    });
+
+    // Add event listener to hide tooltip on mouse leave
+    icon.addEventListener("mouseleave", function () {
+        hideTooltip(icon);
+    });
+
     return icon;
+}
+
+function showTooltip(icon) {
+    const title = icon.getAttribute("data-title");
+    const tooltip = document.createElement("div");
+    tooltip.className = "tooltip";
+    tooltip.textContent = title;
+    document.body.appendChild(tooltip);
+
+    const iconRect = icon.getBoundingClientRect();
+    const tooltipRect = tooltip.getBoundingClientRect();
+
+    const left = iconRect.left + iconRect.width / 2 - tooltipRect.width / 2;
+    const top = iconRect.top - tooltipRect.height - 5;
+
+    tooltip.style.left = left + "px";
+    tooltip.style.top = top + "px";
+}
+
+function hideTooltip(icon) {
+    const tooltips = document.querySelectorAll(".tooltip");
+    tooltips.forEach((tooltip) => {
+        document.body.removeChild(tooltip);
+    });
   }
 });

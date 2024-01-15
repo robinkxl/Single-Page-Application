@@ -1,4 +1,5 @@
 body {
+  font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
   margin: 0;
   overflow: hidden;
   color: #292f36;
@@ -54,16 +55,34 @@ body {
   bottom: 0;
   left: 0;
   right: 0;
-  background: radial-gradient(circle, #8f7a6e, #8f706e);
-
+  background: radial-gradient(circle, #8f7a6e, #59473c);
   display: flex;
   justify-content: center;
-  padding: 10px;
+  padding: 5px;
+  z-index: 999; /* Set a high z-index to keep it in front of windows */
 }
 
 .icon {
-  display: inline-block;
-  margin: 10px;
+  /* display: inline-block; */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 7px;
   cursor: pointer;
   color: #faf5f1;
+  text-decoration: none;
+}
+
+.icon img {
+  width: 55px;
+  height: 55px;
+}
+
+.tooltip {
+  position: absolute;
+  background-color: #e0dbd8;
+  color: #8f7a6e;
+  padding: 5px;
+  border-radius: 5px;
+  z-index: 1000;
 }
