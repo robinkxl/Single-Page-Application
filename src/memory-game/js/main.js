@@ -11,7 +11,7 @@ const memoryGameContainer = document.getElementById('memory-game')
 for (let i = 0; i < boardHeight * boardWidth; i++) {
   const card = document.createElement('div')
   card.className = 'card'
-  card.textContent = '?'
+  card.innerHTML = `<img src="./image/0.png"/>`
   card.addEventListener('click', () => handleCardClick(i))
   memoryGameContainer.appendChild(card)
 }
@@ -55,7 +55,8 @@ function handleCardClick (position) {
  */
 function revealCard (position) {
   const card = memoryGameContainer.children[position]
-  card.textContent = board.images[position].toString()
+  const imageNumber = board.images[position]
+  card.innerHTML = `<img src="./image/${imageNumber}.png"/>`
 }
 
 /**
@@ -65,7 +66,7 @@ function revealCard (position) {
 function hideCards (positions) {
   positions.forEach(position => {
     const card = memoryGameContainer.children[position]
-    card.textContent = '?'
+    card.innerHTML = `<img src="./image/0.png"/>`
   })
 }
 
