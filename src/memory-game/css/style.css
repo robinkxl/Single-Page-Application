@@ -5,33 +5,31 @@ body {
 }
 
 header {
-  font-size: 50px;
-  padding: 15px;
+  font-size: 200%;
+  padding: 10px;
   text-align: center;
-  margin-bottom: 25px;
+  margin-bottom: 10px;
   color: #330066;
 }
 
 #memory-game {
   display: grid;
-  grid-template-columns: repeat(4, 100px);
-  gap: 10px;
+  grid-template-columns: repeat(4, 10%); /* Use percentage for responsive columns */
+  gap: 2%; /* Adjust the gap between cards */
   justify-content: center;
 }
 
 .card {
-  width: 100px;
-  height: 100px;
-  background-color: #ddd;
+  width: 100%; /* Make cards fill the grid cell */
+  height: 100%;
   display: flex;
   justify-content: center;
-  align-items: center;
-  font-size: 20px;
   cursor: pointer;
 }
 
 .card img {
-  width:100px;
+  max-width: 100%; /* Ensure images don't exceed the card size */
+  max-height: 100%;
 }
 
 .card.hidden {
@@ -43,14 +41,14 @@ button {
   background-color: #6563FF;
   color: #ddd;
   border-color: #330066;
-  height: 50px;
-  font-size: 25px;
+  height: 100%;
+  font-size: 150%;
 }
 
 #board-size-selection {
   display: grid;
-  grid-template-columns: repeat(3, 75px);
-  gap: 20px;
+  grid-template-columns: repeat(3, 7%);
+  gap: 2%;
   justify-content: center;
-  margin-bottom: 40px;
+  margin-bottom: 30px;
 }

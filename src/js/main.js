@@ -131,7 +131,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const memoryGameIcon = createIcon('Memory Game', '../img/memorygame.png')
   memoryGameIcon.addEventListener('click', function () {
-    createWindow('Memory Game', 'HTML structure of memory game', '../img/memorygame.png')
+    createWindow('Memory Game', '../memory-game/page.html', '../img/memorygame.png')
   })
 
   const messagesIcon = createIcon('Messages', '../img/messages.png')
