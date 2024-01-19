@@ -33,7 +33,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const windowContent = document.createElement("div");
     windowContent.className = "window-content";
-    windowContent.innerHTML = content;
+
+    // Create an iframe to load an existing web application
+    const iframe = document.createElement("iframe");
+    iframe.src = content; // Update content with the URL of a web application
+    iframe.style.width = "100%";
+    iframe.style.height = "100%";
+    iframe.style.border = "none";
+
+    windowContent.appendChild(iframe);
     windowElement.appendChild(windowContent);
 
     desktop.appendChild(windowElement);
@@ -90,7 +98,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const memoryGameIcon = createIcon("Memory Game", "../img/memorygame.png");
   memoryGameIcon.addEventListener("click", function () {
-    createWindow("Memory Game", "HTML structure of memory game");
+    createWindow("Memory Game", "");
   });
 
   const messagesIcon = createIcon("Messages", "../img/messages.png");
@@ -100,10 +108,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const quizIcon = createIcon("Quiz", "../img/quiz.png");
   quizIcon.addEventListener("click", function () {
-    createWindow("Quiz", "HTML structure of quiz");
+    // run the server for the quiz and use the given url
+    createWindow("Quiz", "http://localhost:4173/");
   });
 
-  function createIcon(title, iconSrc) {
+  function createIcon (title, iconSrc) {
     const icon = document.createElement("div");
     icon.className = "icon";
 
@@ -118,18 +127,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Add event listener to show tooltip on hover
     icon.addEventListener("mouseenter", function () {
-        showTooltip(icon);
+      showTooltip(icon);
     });
 
     // Add event listener to hide tooltip on mouse leave
     icon.addEventListener("mouseleave", function () {
-        hideTooltip(icon);
+      hideTooltip();
     });
 
     return icon;
-}
+  }
 
-function showTooltip(icon) {
+  function showTooltip (icon) {
     const title = icon.getAttribute("data-title");
     const tooltip = document.createElement("div");
     tooltip.className = "tooltip";
@@ -144,12 +153,12 @@ function showTooltip(icon) {
 
     tooltip.style.left = left + "px";
     tooltip.style.top = top + "px";
-}
+  }
 
-function hideTooltip(icon) {
+  function hideTooltip () {
     const tooltips = document.querySelectorAll(".tooltip");
     tooltips.forEach((tooltip) => {
-        document.body.removeChild(tooltip);
+      document.body.removeChild(tooltip);
     });
   }
 });
