@@ -34,6 +34,17 @@ body {
   user-select: none;
   display: flex;
   justify-content: space-between;
+  align-items: center;
+}
+
+.app-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 5px;
+}
+
+.app-title {
+  flex-grow: 1;
 }
 
 .window-content {

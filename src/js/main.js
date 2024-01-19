@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const iconBar = createIconBar();
   let zIndexCounter = 1;
 
-  function createWindow (title, content) {
+  function createWindow (title, content, iconSrc) {
     const windowElement = document.createElement("div");
     windowElement.className = "window";
     windowElement.style.zIndex = zIndexCounter++;
@@ -18,7 +18,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const windowBar = document.createElement("div");
     windowBar.className = "window-bar";
-    windowBar.textContent = title;
+    
+    // Create an icon element
+    const iconElement = document.createElement("img");
+    iconElement.src = iconSrc; // Set the icon source
+    iconElement.className = "app-icon"; // Add a class for styling
+    windowBar.appendChild(iconElement);
+
+    // App name in the window bar
+    const titleElement = document.createElement("div");
+    titleElement.textContent = title;
+    titleElement.className = "app-title";
+    windowBar.appendChild(titleElement);
 
     // Close button (x) in the upper bar
     const closeButton = document.createElement("span");
@@ -98,18 +109,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const memoryGameIcon = createIcon("Memory Game", "../img/memorygame.png");
   memoryGameIcon.addEventListener("click", function () {
-    createWindow("Memory Game", "");
+    createWindow("Memory Game", "HTML structure of memory game", "../img/memorygame.png");
   });
 
   const messagesIcon = createIcon("Messages", "../img/messages.png");
   messagesIcon.addEventListener("click", function () {
-    createWindow("Messages", "HTML structure of messages");
+    createWindow("Messages", "HTML structure of messages", "../img/messages.png");
   });
 
   const quizIcon = createIcon("Quiz", "../img/quiz.png");
   quizIcon.addEventListener("click", function () {
     // run the server for the quiz and use the given url
-    createWindow("Quiz", "http://localhost:4173/");
+    createWindow("Quiz", "http://localhost:4173/", "../img/quiz.png");
   });
 
   function createIcon (title, iconSrc) {
