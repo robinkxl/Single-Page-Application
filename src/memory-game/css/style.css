@@ -1,0 +1,21 @@
+#memory-game {
+  display: grid;
+  grid-template-columns: repeat(4, 100px); /* Adjust the number of columns */
+  gap: 10px; /* Adjust the gap between cards */
+}
+
+.card {
+  width: 100px;
+  height: 100px;
+  background-color: #ddd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.card.hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
