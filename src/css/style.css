@@ -79,7 +79,7 @@ iframe {
   display: flex;
   justify-content: center;
   padding: 5px;
-  z-index: 999; /* Set a high z-index to keep it in front of windows */
+  z-index: 999;
 }
 
 .icon {
