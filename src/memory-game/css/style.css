@@ -14,8 +14,8 @@ header {
 
 #memory-game {
   display: grid;
-  grid-template-columns: repeat(4, 10%);
-  gap: 5px;
+  grid-template-columns: repeat(4, 9%);
+  gap: 10px;
   justify-content: center;
 }
 
@@ -25,6 +25,7 @@ header {
   display: flex;
   justify-content: center;
   cursor: pointer;
+  border: 2px solid #6563FF;
 }
 
 .card img {
