@@ -59,3 +59,9 @@ button {
   color: #330066;
   padding-top: 10%;
 }
+
+.attempts {
+  font-size: 30px;
+  text-align: center;
+  color: #6563FF;
+}

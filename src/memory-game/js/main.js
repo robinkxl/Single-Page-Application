@@ -1,58 +1,60 @@
-import Board from './module/Board.js';
+import Board from './module/Board.js'
 
 document.addEventListener('DOMContentLoaded', function () {
-  const memoryGameContainer = document.getElementById('memory-game');
-  const boardSizeButtons = document.getElementById('board-size-selection');
+  const memoryGameContainer = document.getElementById('memory-game')
+  const boardSizeButtons = document.getElementById('board-size-selection')
 
   function setupGameBoard(height, width) {
     // Create a new board with the selected size
-    const board = new Board(height, width);
+    const board = new Board(height, width)
 
     // Clear the board
-    memoryGameContainer.innerHTML = '';
+    memoryGameContainer.innerHTML = ''
 
     // Populate the game board
     for (let i = 0; i < height * width; i++) {
-      const card = document.createElement('div');
-      card.className = 'card';
-      card.innerHTML = `<img src="./image/0.png"/>`;
-      card.addEventListener('click', () => handleCardClick(i));
-      memoryGameContainer.appendChild(card);
+      const card = document.createElement('div')
+      card.className = 'card'
+      card.innerHTML = `<img src="./image/0.png"/>`
+      card.addEventListener('click', () => handleCardClick(i))
+      memoryGameContainer.appendChild(card)
     }
 
-    let selectedCards = [];
-    let disableClick = false;
+    let attempts = 0
+    let selectedCards = []
+    let disableClick = false
 
     // Show the game board
-    memoryGameContainer.style.display = 'grid';
+    memoryGameContainer.style.display = 'grid'
 
     /**
      * Handle clicking on a card.
      * @param {number} position the position of the card in the board
      */
     function handleCardClick(position) {
-      if (disableClick) return;
+      if (disableClick) return
 
       // Prevent selecting more than 2 cards
       if (selectedCards.length < 2 && selectedCards.indexOf(position) === -1) {
-        selectedCards.push(position);
-        revealCard(position);
+        selectedCards.push(position)
+        revealCard(position)
 
         if (selectedCards.length === 2) {
-          disableClick = true;
+          attempts += 1
+          disableClick = true
 
           // Check if the selected cards are a match
           setTimeout(() => {
             if (board.areSame(selectedCards[0], selectedCards[1])) {
-              removeCards(selectedCards);
-              checkWin(); // Check for a win after removing cards
+              removeCards(selectedCards)
+              checkWin() // Check for a win after removing cards
             } else {
-              hideCards(selectedCards);
+              hideCards(selectedCards)
             }
 
-            selectedCards = [];
-            disableClick = false;
-          }, 1000);
+            selectedCards = []
+            disableClick = false
+          }, 1000)
         }
       }
     }
@@ -62,9 +64,9 @@ document.addEventListener('DOMContentLoaded', function () {
      * @param {number} position the position of the card in the board
      */
     function revealCard(position) {
-      const card = memoryGameContainer.children[position];
-      const imageNumber = board.images[position];
-      card.innerHTML = `<img src="./image/${imageNumber}.png"/>`;
+      const card = memoryGameContainer.children[position]
+      const imageNumber = board.images[position]
+      card.innerHTML = `<img src="./image/${imageNumber}.png"/>`
     }
 
     /**
@@ -73,9 +75,9 @@ document.addEventListener('DOMContentLoaded', function () {
      */
     function hideCards(positions) {
       positions.forEach(position => {
-        const card = memoryGameContainer.children[position];
-        card.innerHTML = `<img src="./image/0.png"/>`;
-      });
+        const card = memoryGameContainer.children[position]
+        card.innerHTML = `<img src="./image/0.png"/>`
+      })
     }
 
     /**
@@ -84,60 +86,70 @@ document.addEventListener('DOMContentLoaded', function () {
      */
     function removeCards(positions) {
       positions.forEach(position => {
-        const card = memoryGameContainer.children[position];
+        const card = memoryGameContainer.children[position]
 
         // Add a class to make the card invisible and not clickable
-        card.classList.add('hidden');
+        card.classList.add('hidden')
 
         // Optional: Remove the click event listener
-        card.removeEventListener('click', handleCardClick);
-      });
+        card.removeEventListener('click', handleCardClick)
+      })
     }
 
     /**
      * Check if the game is won.
      */
     function checkWin() {
-      const hiddenCards = document.querySelectorAll('.hidden');
+      const hiddenCards = document.querySelectorAll('.hidden')
       if (hiddenCards.length === height * width) {
-        displayWinMessage();
+        displayWinMessage()
+        attempts = 0
       }
     }
 
     /**
-     * Display the winning message.
+     * Display the winning message and the user's attempts.
      */
     function displayWinMessage() {
-      const winMessage = document.createElement('div');
-      winMessage.className = 'win-message';
-      winMessage.textContent = 'You Won!';
-      boardSizeButtons.insertAdjacentElement('afterend', winMessage);
+      const winMessage = document.createElement('div')
+      winMessage.className = 'win-message'
+      winMessage.textContent = 'You Won!'
+      boardSizeButtons.insertAdjacentElement('afterend', winMessage)
+
+      const attemptsMessage = document.createElement('div')
+      attemptsMessage.className = 'attempts'
+      attemptsMessage.textContent = `Total Attempts: ${attempts}`
+      winMessage.insertAdjacentElement('afterend', attemptsMessage)
     }
 
     // Reset the game and hide the winning message.
     function resetGame() {
-      memoryGameContainer.innerHTML = '';
-      const winMessage = document.querySelector('.win-message');
+      memoryGameContainer.innerHTML = ''
+      const winMessage = document.querySelector('.win-message')
       if (winMessage) {
-        winMessage.remove();
+        winMessage.remove()
+      }
+      const attemptsMessage = document.querySelector('.attempts')
+      if (attemptsMessage) {
+        attemptsMessage.remove()
       }
     }
 
     // Event listeners for board size buttons
     document.getElementById('size-1x4').addEventListener('click', () => {
-      resetGame();
-      setupGameBoard(1, 4);
-    });
+      resetGame()
+      setupGameBoard(1, 4)
+    })
     document.getElementById('size-2x4').addEventListener('click', () => {
-      resetGame();
-      setupGameBoard(2, 4);
-    });
+      resetGame()
+      setupGameBoard(2, 4)
+    })
     document.getElementById('size-4x4').addEventListener('click', () => {
-      resetGame();
-      setupGameBoard(4, 4);
-    });
+      resetGame()
+      setupGameBoard(4, 4)
+    })
   }
 
-  // Initial setup for the game board (you can choose a default size)
-  setupGameBoard(4, 4);
-});
+  // Initial setup for the game board
+  setupGameBoard(4, 4)
+})
