@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const messagesIcon = createIcon('Messages', '../img/messages.png')
   messagesIcon.addEventListener('click', function () {
-    createWindow('Messages', 'HTML structure of messages', '../img/messages.png')
+    createWindow('Messages', '../messages/client.html', '../img/messages.png')
   })
 
   const quizIcon = createIcon('Quiz', '../img/quiz.png')

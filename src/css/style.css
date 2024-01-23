@@ -28,6 +28,7 @@ body {
 .window-bar {
   background-color: #CCCCFF;
   color: #330066;
+  border-bottom: 1px solid #6563FF;
   font-weight: bold;
   padding: 5px;
   cursor: move;

@@ -4,7 +4,12 @@ document.addEventListener('DOMContentLoaded', function () {
   const memoryGameContainer = document.getElementById('memory-game')
   const boardSizeButtons = document.getElementById('board-size-selection')
 
-  function setupGameBoard(height, width) {
+  /**
+   * Setup the memory game board.
+   * @param {number} height the height of the board
+   * @param {number} width the width of the board
+   */
+  function setupGameBoard (height, width) {
     // Create a new board with the selected size
     const board = new Board(height, width)
 
@@ -15,7 +20,7 @@ document.addEventListener('DOMContentLoaded', function () {
     for (let i = 0; i < height * width; i++) {
       const card = document.createElement('div')
       card.className = 'card'
-      card.innerHTML = `<img src="./image/0.png"/>`
+      card.innerHTML = '<img src="./image/0.png"/>'
       card.addEventListener('click', () => handleCardClick(i))
       memoryGameContainer.appendChild(card)
     }
@@ -31,7 +36,7 @@ document.addEventListener('DOMContentLoaded', function () {
      * Handle clicking on a card.
      * @param {number} position the position of the card in the board
      */
-    function handleCardClick(position) {
+    function handleCardClick (position) {
       if (disableClick) return
 
       // Prevent selecting more than 2 cards
@@ -63,7 +68,7 @@ document.addEventListener('DOMContentLoaded', function () {
      * Reveal the card after it is clicked.
      * @param {number} position the position of the card in the board
      */
-    function revealCard(position) {
+    function revealCard (position) {
       const card = memoryGameContainer.children[position]
       const imageNumber = board.images[position]
       card.innerHTML = `<img src="./image/${imageNumber}.png"/>`
@@ -73,10 +78,10 @@ document.addEventListener('DOMContentLoaded', function () {
      * Hide the two (different) cards that have been revealed.
      * @param {number[]} positions the cards to hide
      */
-    function hideCards(positions) {
+    function hideCards (positions) {
       positions.forEach(position => {
         const card = memoryGameContainer.children[position]
-        card.innerHTML = `<img src="./image/0.png"/>`
+        card.innerHTML = '<img src="./image/0.png"/>'
       })
     }
 
@@ -84,7 +89,7 @@ document.addEventListener('DOMContentLoaded', function () {
      * Remove the two (same) cards that have been revealed.
      * @param {number[]} positions the cards to remove
      */
-    function removeCards(positions) {
+    function removeCards (positions) {
       positions.forEach(position => {
         const card = memoryGameContainer.children[position]
 
@@ -99,7 +104,7 @@ document.addEventListener('DOMContentLoaded', function () {
     /**
      * Check if the game is won.
      */
-    function checkWin() {
+    function checkWin () {
       const hiddenCards = document.querySelectorAll('.hidden')
       if (hiddenCards.length === height * width) {
         displayWinMessage()
@@ -110,7 +115,7 @@ document.addEventListener('DOMContentLoaded', function () {
     /**
      * Display the winning message and the user's attempts.
      */
-    function displayWinMessage() {
+    function displayWinMessage () {
       const winMessage = document.createElement('div')
       winMessage.className = 'win-message'
       winMessage.textContent = 'You Won!'
@@ -123,7 +128,10 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // Reset the game and hide the winning message.
-    function resetGame() {
+    /**
+     *
+     */
+    function resetGame () {
       memoryGameContainer.innerHTML = ''
       const winMessage = document.querySelector('.win-message')
       if (winMessage) {

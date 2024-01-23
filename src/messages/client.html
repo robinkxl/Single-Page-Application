@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages</title>
+    <link rel="stylesheet" href="client.css">
+    <link rel="icon" href="../img/messages.png">
+</head>
+
+<body>
+
+    <form id="form1">
+
+        <div id="username_container">
+            <label>Choose a username:</label><br>
+            <input id="username" type="text" value="">
+            <input id="submit" type="button" value="Submit"><br>
+            <input id="connect" type="button" value="Join">
+            <input id="close" type="button" value="Leave">
+        </div>
+
+        <br><br><br>
+        <p>
+        <div id="output" class="output"></div>
+        </p>
+
+        <div id="message_container">
+            <textarea style="resize: none;" id="message" type="text"></textarea>
+            <input id="send_message" type="button" value="Send">
+        </div>
+
+    </form>
+
+    <script src="client.js"></script>
+</body>
+
+</html>
