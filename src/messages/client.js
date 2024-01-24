@@ -16,22 +16,19 @@
   const websocket = new WebSocket(url)
 
   websocket.onopen = function () {
-    console.log("The websocket is now open using '" + websocket.protocol + "'.")
-    console.log(websocket)
-    outputLog("The websocket is now open using '" + websocket.protocol + "'.")
+    console.log("The websocket is now open")
   }
 
   websocket.onmessage = function (event) {
     console.log('Receiving message: ' + event.data)
-    console.log(event)
-    console.log(websocket)
-    outputLog('Server said: ' + event.data)
+    let messageObject = JSON.parse(event.data)
+    if (messageObject.type === 'message') {
+      outputLog(`${messageObject.username}: ${messageObject.data}`)
+    }
   }
 
   websocket.onclose = function () {
     console.log('The websocket is now closed.')
-    console.log(websocket)
-    outputLog('Websocket is now closed.')
   }
 
   /**
@@ -47,6 +44,9 @@
     output.scrollTop = output.scrollHeight
   }
 
+  /**
+   * If a user submits a non-empty username change it.
+   */
   submit.addEventListener('click', function () {
     if (usernameInput.value !== '') {
       username = usernameInput.value
@@ -71,18 +71,25 @@
     } else {
       websocket.send(JSON.stringify(messageJson))
       console.log('Sending message: ' + messageText)
-      outputLog('You said: ' + messageText)
     }
+  })
+
+  window.handleClose = function () {
+    console.log('Closing websocket.')
+    websocket.send('Client closing connection by intention.')
+    websocket.close()
+  }
+
+  window.addEventListener('beforeunload', function (event) {
+    event.preventDefault()
+    handleClose()
   })
 
   /**
    * Close the window's connection to the server.
    */
   close.addEventListener('click', function () {
-    console.log('Closing websocket.')
-    websocket.send('Client closing connection by intention.')
-    websocket.close()
-    console.log(websocket)
-    outputLog('Prepare to close websocket.')
+    handleClose()
   })
+
 })()
