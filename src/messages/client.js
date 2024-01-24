@@ -1,16 +1,38 @@
 (function () {
   'use strict'
 
-  let websocket
   const url = 'wss://courselab.lnu.se/message-app/socket'
   const usernameInput = document.getElementById('username')
   const submit = document.getElementById('submit')
-  const connect = document.getElementById('connect')
   const sendMessage = document.getElementById('send_message')
   const message = document.getElementById('message')
   const close = document.getElementById('close')
   const output = document.getElementById('output')
-  let username = ''
+  let username = 'Anonymous User'
+
+  // Connect to the server as soon as the window is opened
+
+  console.log('Connecting to: ' + url)
+  const websocket = new WebSocket(url)
+
+  websocket.onopen = function () {
+    console.log("The websocket is now open using '" + websocket.protocol + "'.")
+    console.log(websocket)
+    outputLog("The websocket is now open using '" + websocket.protocol + "'.")
+  }
+
+  websocket.onmessage = function (event) {
+    console.log('Receiving message: ' + event.data)
+    console.log(event)
+    console.log(websocket)
+    outputLog('Server said: ' + event.data)
+  }
+
+  websocket.onclose = function () {
+    console.log('The websocket is now closed.')
+    console.log(websocket)
+    outputLog('Websocket is now closed.')
+  }
 
   /**
    * Log output to web browser.
@@ -26,35 +48,10 @@
   }
 
   submit.addEventListener('click', function () {
-    username = usernameInput.value
+    if (usernameInput.value !== '') {
+      username = usernameInput.value
+    }
   })
-
-  /**
-   * Connect the window to the server to receive events.
-   */
-  connect.addEventListener('click', function () {
-    console.log('Connecting to: ' + url)
-    websocket = new WebSocket(url)
-
-    websocket.onopen = function () {
-      console.log("The websocket is now open using '" + websocket.protocol + "'.")
-      console.log(websocket)
-      outputLog("The websocket is now open using '" + websocket.protocol + "'.")
-    }
-
-    websocket.onmessage = function (event) {
-      console.log('Receiving message: ' + event.data)
-      console.log(event)
-      console.log(websocket)
-      outputLog('Server said: ' + event.data)
-    }
-
-    websocket.onclose = function () {
-      console.log('The websocket is now closed.')
-      console.log(websocket)
-      outputLog('Websocket is now closed.')
-    }
-  }, false)
 
   /**
    * What to do when user clicks to send a message.

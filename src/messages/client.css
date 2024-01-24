@@ -16,6 +16,7 @@ label {
 
 input {
   font-size: x-large;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
 textarea {
@@ -53,7 +54,7 @@ textarea {
   overflow: scroll;
   font-size: large;
   margin-bottom: 10%;
-  margin-top: 3%;
+  margin-top: 5%;
 }
 
 #message_container {
