@@ -14,11 +14,13 @@ label {
   color: #CCCCFF;
 }
 
+/* Input boxes and buttons */
 input {
   font-size: x-large;
   font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
+/* Input box (used for username) */
 input[type=text] {
   width: max-content;
   margin-top: 1%;
@@ -26,6 +28,7 @@ input[type=text] {
   padding: 0.5%
 }
 
+/* Text area (to type a message) */
 textarea {
   font-size: x-large;
   font-family: Verdana, Geneva, Tahoma, sans-serif;
@@ -39,11 +42,13 @@ textarea {
   color: #330066;
 }
 
+/* Initia faded text inside of text input/area */
 ::placeholder {
   color: grey;
   opacity: 0.5
 }
 
+/* Buttons */
 input[type=button] {
   color: #CCCCFF;
   background-color: #6563FF;
@@ -57,6 +62,7 @@ input[type=button] {
   margin-right: 1.5%;
 }
 
+/* Hovering over buttons */
 input[type=button]:hover {
   background-color: #CCCCFF;
   color: #330066;
@@ -64,6 +70,7 @@ input[type=button]:hover {
   appearance: none;
 }
 
+/* Send Message button */
 #send_message {
   color: #CCCCFF;
   background-color: #6563FF;
@@ -72,16 +79,19 @@ input[type=button]:hover {
   height: 10%;
 }
 
-#submit {
-  margin-top: -1.6%;
-}
-
+/* Hovering over Send Message button */
 #send_message:hover {
   background-color: #330066;
   -webkit-appearance: none;
   appearance: none;
 }
 
+/* Submit button */
+#submit {
+  margin-top: -1.6%;
+}
+
+/* The area with the username submition */
 #username_container {
   background-color: #330066;
   border-bottom: 1px solid #6563FF;
@@ -94,6 +104,7 @@ input[type=button]:hover {
   text-align-last: center;
 }
 
+/* The area where the received messages are displayed */
 .output {
   width: 100%;
   overflow: scroll;
@@ -102,6 +113,7 @@ input[type=button]:hover {
   margin-top: 5%;
 }
 
+/* Area to write and send a message */
 #message_container {
   background-color: #fff;
   border-top: 2px solid #6563FF;
@@ -112,6 +124,7 @@ input[type=button]:hover {
   right: 0;
 }
 
+/* Message with username and time */
 #message_box {
   margin-left: 2%;
   margin-right: 20%;
@@ -119,12 +132,14 @@ input[type=button]:hover {
   display: flex;
 }
 
+/* Username of sender */
 username {
   margin-left: 2%;
   color: #330066;
   font-weight: bold;
 }
 
+/* Text of the message */
 message_text {
   background-color: #CCCCFF;
   outline: 2px solid #6563FF;
@@ -134,6 +149,7 @@ message_text {
   margin-top: 1%;
 }
 
+/* Time that the message was received */
 timestamp {
   color: #6563FF;
   margin-left: 2%;

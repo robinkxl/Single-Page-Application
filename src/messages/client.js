@@ -22,7 +22,7 @@
     console.log('Receiving message: ' + event.data)
     const messageObject = JSON.parse(event.data)
     if (messageObject.type === 'message') {
-      outputLog(messageObject)
+      displayMessage(messageObject)
     }
   }
 
@@ -31,25 +31,16 @@
   }
 
   /**
-   * Log output to web browser.
-   * @param  {object} messageObject to output in the browser window.
-   * @returns {void}
+   * Display the message in the messages window.
+   * @param  {object} messageObject the message object.
    */
-  function outputLog (messageObject) {
+  function displayMessage (messageObject) {
     const now = new Date()
     const timestamp = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })
 
     output.innerHTML += `<username>${messageObject.username}</username><br><div id="message_box"><message_text>${messageObject.data}</message_text><timestamp>${timestamp}</timestamp></div><br>`
     output.scrollTop = output.scrollHeight
   }
-
-  /**
-   * <message>
-        <timestamp>${timestamp}</timestamp>
-        <username>${messageObject.username}</username>
-        <message_text>${messageObject.data}</message_text>
-      </message>
-   */
 
   /**
    * If a user submits a non-empty username change it.
@@ -97,6 +88,9 @@
     websocket.close()
   }
 
+  /**
+   * What to do when the window is closed.
+   */
   window.addEventListener('beforeunload', function (event) {
     event.preventDefault()
     handleClose()
