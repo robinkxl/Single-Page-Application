@@ -7,7 +7,6 @@
   const sendMessage = document.getElementById('send_message')
   const message = document.getElementById('message')
   const output = document.getElementById('output')
-  let username = ''
 
   // Connect to the server as soon as the window is opened
 
@@ -62,7 +61,7 @@
    */
   submit.addEventListener('click', function () {
     if (usernameInput.value !== '') {
-      username = usernameInput.value
+      localStorage.setItem('username', usernameInput.value)
     }
   })
 
@@ -70,7 +69,7 @@
    * What to do when user clicks to send a message.
    */
   sendMessage.addEventListener('click', function () {
-    if (username === '') {
+    if (localStorage.getItem('username') === '') {
       alert('You have to submit a username to send messages.')
       return
     }
@@ -83,7 +82,7 @@
     const messageJson = {
       type: 'message',
       data: messageText,
-      username,
+      username: localStorage.getItem('username'),
       key: 'eDBE76deU7L0H9mEBgxUKVR0VCnq0XBd'
     }
 
