@@ -11,7 +11,7 @@ p {
 }
 
 label {
-  color: #330066;
+  color: #CCCCFF;
 }
 
 input {
@@ -19,7 +19,16 @@ input {
   font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
+input[type=text] {
+  width: max-content;
+  margin-top: 1%;
+  outline: none;
+  padding: 0.5%
+}
+
 textarea {
+  font-size: x-large;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
   border: none;
   outline: none;
   height: 65%;
@@ -30,23 +39,59 @@ textarea {
   color: #330066;
 }
 
-#send_message {
-  padding: 5px;
+::placeholder {
+  color: grey;
+  opacity: 0.5
+}
+
+input[type=button] {
   color: #CCCCFF;
   background-color: #6563FF;
   border: none;
-  width: 11%;
+  width: 14%;
   height: 10%;
+  border-radius: 13%;
   position: fixed;
   right: 0;
   margin-top: 1.5%;
   margin-right: 1.5%;
 }
 
+input[type=button]:hover {
+  background-color: #CCCCFF;
+  color: #330066;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#send_message {
+  color: #CCCCFF;
+  background-color: #6563FF;
+  border: none;
+  width: 11%;
+  height: 10%;
+}
+
+#submit {
+  margin-top: -1.6%;
+}
+
 #send_message:hover {
   background-color: #330066;
   -webkit-appearance: none;
   appearance: none;
+}
+
+#username_container {
+  background-color: #330066;
+  border-bottom: 1px solid #6563FF;
+  padding: 1%;
+  padding-bottom: 1.5%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  text-align-last: center;
 }
 
 .output {
@@ -67,13 +112,32 @@ textarea {
   right: 0;
 }
 
-#username_container {
-  background-color: #faf5f1;
-  border-bottom: 1px solid #6563FF;
+#message_box {
+  margin-left: 2%;
+  margin-right: 20%;
+  padding-bottom: 1%;
+  display: flex;
+}
+
+username {
+  margin-left: 2%;
+  color: #330066;
+  font-weight: bold;
+}
+
+message_text {
+  background-color: #CCCCFF;
+  outline: 2px solid #6563FF;
+  color: #330066;
   padding: 1%;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  text-align-last: center;
+  border-radius: 2%;
+  margin-top: 1%;
+}
+
+timestamp {
+  color: #6563FF;
+  margin-left: 2%;
+  position:absolute;
+  right:0;
+  margin-right: 2%;
 }

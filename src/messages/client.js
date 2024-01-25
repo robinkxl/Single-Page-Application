@@ -6,9 +6,8 @@
   const submit = document.getElementById('submit')
   const sendMessage = document.getElementById('send_message')
   const message = document.getElementById('message')
-  const close = document.getElementById('close')
   const output = document.getElementById('output')
-  let username = 'Anonymous User'
+  let username = ''
 
   // Connect to the server as soon as the window is opened
 
@@ -16,14 +15,14 @@
   const websocket = new WebSocket(url)
 
   websocket.onopen = function () {
-    console.log("The websocket is now open")
+    console.log('The websocket is now open')
   }
 
   websocket.onmessage = function (event) {
     console.log('Receiving message: ' + event.data)
-    let messageObject = JSON.parse(event.data)
+    const messageObject = JSON.parse(event.data)
     if (messageObject.type === 'message') {
-      outputLog(`${messageObject.username}: ${messageObject.data}`)
+      outputLog(messageObject)
     }
   }
 
@@ -33,16 +32,24 @@
 
   /**
    * Log output to web browser.
-   * @param  {string} message to output in the browser window.
+   * @param  {object} messageObject to output in the browser window.
    * @returns {void}
    */
-  function outputLog (message) {
+  function outputLog (messageObject) {
     const now = new Date()
-    const timestamp = now.toLocaleTimeString()
+    const timestamp = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })
 
-    output.innerHTML += `${timestamp} ${message}<br>`
+    output.innerHTML += `<username>${messageObject.username}</username><br><div id="message_box"><message_text>${messageObject.data}</message_text><timestamp>${timestamp}</timestamp></div><br>`
     output.scrollTop = output.scrollHeight
   }
+
+  /**
+   * <message>
+        <timestamp>${timestamp}</timestamp>
+        <username>${messageObject.username}</username>
+        <message_text>${messageObject.data}</message_text>
+      </message>
+   */
 
   /**
    * If a user submits a non-empty username change it.
@@ -57,6 +64,14 @@
    * What to do when user clicks to send a message.
    */
   sendMessage.addEventListener('click', function () {
+    if (username === '') {
+      alert('You have to submit a username to send messages.')
+      return
+    }
+    if (message.value === '') {
+      alert('Cannot send an empty message.')
+      return
+    }
     const messageText = message.value
     message.value = ''
     const messageJson = {
@@ -74,9 +89,11 @@
     }
   })
 
-  window.handleClose = function () {
+  /**
+   * Close the connection to the server when the window is closed.
+   */
+  function handleClose () {
     console.log('Closing websocket.')
-    websocket.send('Client closing connection by intention.')
     websocket.close()
   }
 
@@ -84,12 +101,4 @@
     event.preventDefault()
     handleClose()
   })
-
-  /**
-   * Close the window's connection to the server.
-   */
-  close.addEventListener('click', function () {
-    handleClose()
-  })
-
 })()
