@@ -38,8 +38,23 @@
     const now = new Date()
     const timestamp = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })
 
-    output.innerHTML += `<username>${messageObject.username}</username><br><div id="message_box"><message_text>${messageObject.data}</message_text><timestamp>${timestamp}</timestamp></div><br>`
-    output.scrollTop = output.scrollHeight
+    const messageContainer = document.getElementById('output');
+
+    // Create a new message element
+    const messageElement = document.createElement('div');
+    messageElement.innerHTML = `<username>${messageObject.username}</username><br><div id="message_box"><message_text>${messageObject.data}</message_text><timestamp>${timestamp}</timestamp></div><br>`;
+
+    // Append the new message element
+    messageContainer.appendChild(messageElement);
+
+    // Create an empty element for scrolling
+    const emptyElement = document.createElement('div');
+    messageContainer.appendChild(emptyElement);
+
+    // Scroll to the latest message
+    emptyElement.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'end' });
+
+
   }
 
   /**

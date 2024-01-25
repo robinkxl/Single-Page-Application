@@ -76,7 +76,7 @@ input[type=button]:hover {
   background-color: #6563FF;
   border: none;
   width: 11%;
-  height: 10%;
+  height: 13.5%
 }
 
 /* Hovering over Send Message button */
@@ -91,7 +91,6 @@ input[type=button]:hover {
   margin-top: -1.6%;
 }
 
-/* The area with the username submition */
 #username_container {
   background-color: #330066;
   border-bottom: 1px solid #6563FF;
@@ -102,6 +101,8 @@ input[type=button]:hover {
   left: 0;
   right: 0;
   text-align-last: center;
+  z-index: 2;
+  height:16%
 }
 
 /* The area where the received messages are displayed */
@@ -109,19 +110,23 @@ input[type=button]:hover {
   width: 100%;
   overflow: scroll;
   font-size: large;
-  margin-bottom: 10%;
-  margin-top: 5%;
+  height: calc(100% - 43%);
+  top: 20%;
+  z-index: 1;
+  position: fixed;
+  padding-top: 2.5%;
 }
 
 /* Area to write and send a message */
 #message_container {
   background-color: #fff;
   border-top: 2px solid #6563FF;
-  height: 15%;
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
+  z-index: 2;
+  height: 18.5%
 }
 
 /* Message with username and time */
