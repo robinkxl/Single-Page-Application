@@ -10,6 +10,7 @@
 </head>
 
 <body>
+
     <header>
         Memory Game
     </header>
@@ -20,7 +21,48 @@
         <button id="size-4x4">4x4</button>
     </div>
 
-    <div id="memory-game"></div>
+    <div class="two-col">
+
+        <main>
+            <div id="memory-game"></div>
+        </main>
+    
+        <aside>
+            <table>
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Top Player</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+                <tbody id="scoreboardTableBody">
+                    <tr>
+                        <td>
+                            1x4
+                        </td>
+                        <td id="name1x4"> </td>
+                        <td id="score1x4"> </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            2x4
+                        </td>
+                        <td id="name2x4"> </td>
+                        <td id="score2x4"> </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            4x4
+                        </td>
+                        <td id="name4x4"> </td>
+                        <td id="score4x4"> </td>
+                    </tr>
+                </tbody>
+            </table>
+        </aside>
+
+    </div>
 
     <script type="module" src="js/main.js"></script>
 </body>

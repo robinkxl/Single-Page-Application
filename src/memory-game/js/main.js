@@ -1,8 +1,9 @@
 import Board from './module/Board.js'
+import ScoreBoard from './module/ScoreBoard.js'
 
 document.addEventListener('DOMContentLoaded', function () {
   const memoryGameContainer = document.getElementById('memory-game')
-  const boardSizeButtons = document.getElementById('board-size-selection')
+  const scoreBoard = new ScoreBoard()
   let board = null
   let attempts = 0
   let selectedCards = []
@@ -205,6 +206,17 @@ document.addEventListener('DOMContentLoaded', function () {
     const hiddenCards = document.querySelectorAll('.hidden')
     if (hiddenCards.length === board.height * board.width) {
       displayWinMessage()
+
+      // update the score board based on the board size
+      if (board.height === 1) {
+        scoreBoard.setTop1x4Player(attempts)
+      } else if (board.height === 2) {
+        scoreBoard.setTop2x4Player(attempts)
+      } else if (board.height === 4) {
+        scoreBoard.setTop4x4Player(attempts)
+      }
+
+      // reset attempts
       attempts = 0
     }
   }
@@ -216,7 +228,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const winMessage = document.createElement('div')
     winMessage.className = 'win-message'
     winMessage.textContent = 'You Won!'
-    boardSizeButtons.insertAdjacentElement('afterend', winMessage)
+    memoryGameContainer.insertAdjacentElement('beforebegin', winMessage)
 
     const attemptsMessage = document.createElement('div')
     attemptsMessage.className = 'attempts'

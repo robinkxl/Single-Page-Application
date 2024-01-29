@@ -1,7 +1,7 @@
 body {
   margin: 0;
   background-color: #FAF5F1;
-  font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
 
 header {
@@ -14,7 +14,7 @@ header {
 
 #memory-game {
   display: grid;
-  grid-template-columns: repeat(4, 9%);
+  grid-template-columns: repeat(4, 17%);
   gap: 10px;
   justify-content: center;
 }
@@ -55,7 +55,7 @@ button {
   grid-template-columns: repeat(3, 7%);
   gap: 2%;
   justify-content: center;
-  margin-bottom: 30px;
+  margin-bottom: 10px;
 }
 
 .win-message {
@@ -69,4 +69,70 @@ button {
   font-size: 30px;
   text-align: center;
   color: #6563FF;
+}
+
+th,
+td {
+  padding: 2%;
+  border: 1px solid #330066;
+}
+
+/*
+* Table.
+*/
+table,
+th,
+td {
+  border: 1px solid #6563FF;
+  font-size: x-large;
+  border-collapse: collapse;
+  padding: 10px;
+  margin-left: auto;
+  margin-right: auto;
+  justify-content: center;
+}
+
+/*
+* Table header.
+*/
+thead {
+  background-color: #330066;
+  color: #ddd;
+}
+
+/*
+* Table body.
+*/
+tbody {
+  background-color: #CCCCFF;
+  color: #330066;
+}
+
+/*
+ * Two columns.
+ */
+ .two-col {
+  max-width: 1300px;
+  display: flex;
+  flex-direction: row;
+  height:340px;
+}
+
+/*
+ * Two columns: main column (quiz).
+ */
+.two-col main {
+  width: calc(100% * 7 / 13);
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+/*
+ * Two columns: aside column (score table).
+ */
+.two-col aside {
+  width: calc(100% * 6 / 13);
+  margin-right: 3%;
+  margin-top: auto;
+  margin-bottom: auto;
 }
