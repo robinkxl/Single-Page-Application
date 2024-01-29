@@ -19,6 +19,22 @@ export default class Board {
     this.shuffle()
   }
 
+  get height () {
+    return this.#height
+  }
+
+  get width () {
+    return this.#width
+  }
+
+  set height (h) {
+    this.#height = h
+  }
+
+  set width (w) {
+    this.#width = w
+  }
+
   /**
    * Shuffle the images in the board.
    */

@@ -30,7 +30,6 @@ input[type=text] {
 
 /* Text area (to type a message) */
 textarea {
-  font-size: x-large;
   font-family: Verdana, Geneva, Tahoma, sans-serif;
   border: none;
   outline: none;
@@ -138,14 +137,14 @@ input[type=button]:hover {
 }
 
 /* Username of sender */
-username {
+.username {
   margin-left: 2%;
   color: #330066;
   font-weight: bold;
 }
 
 /* Text of the message */
-message_text {
+.message_text {
   background-color: #CCCCFF;
   outline: 2px solid #6563FF;
   color: #330066;
@@ -155,10 +154,10 @@ message_text {
 }
 
 /* Time that the message was received */
-timestamp {
+.timestamp {
   color: #6563FF;
   margin-left: 2%;
-  position:absolute;
-  right:0;
+  position: absolute;
+  right: 0;
   margin-right: 2%;
 }

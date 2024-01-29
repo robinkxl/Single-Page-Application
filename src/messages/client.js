@@ -40,7 +40,7 @@
 
     // Create a new message element
     const messageElement = document.createElement('div')
-    messageElement.innerHTML = `<username>${messageObject.username}</username><br><div id="message_box"><message_text>${messageObject.data}</message_text><timestamp>${timestamp}</timestamp></div><br>`
+    messageElement.innerHTML = `<un class="username">${messageObject.username}</un><br><div id="message_box"><m class="message_text">${messageObject.data}</m><t class="timestamp">${timestamp}</t></div><br>`
 
     // Append the new message element
     messageContainer.appendChild(messageElement)
