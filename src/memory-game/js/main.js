@@ -71,35 +71,26 @@ document.addEventListener('DOMContentLoaded', function () {
         focusedCard -= board.width
         focusCard(focusedCard)
       }
-      console.log('Arrow key pressed:', event.key)
-      console.log('focused card:', focusedCard)
     } else if (event.key === 'ArrowDown') {
       if (focusedCard < board.width * board.height - board.width) {
         removeFocus(focusedCard)
         focusedCard += board.width
         focusCard(focusedCard)
       }
-      console.log('Arrow key pressed:', event.key)
-      console.log('focused card:', focusedCard)
     } else if (event.key === 'ArrowLeft') {
       if (focusedCard > 0) {
         removeFocus(focusedCard)
         focusedCard -= 1
         focusCard(focusedCard)
       }
-      console.log('Arrow key pressed:', event.key)
-      console.log('focused card:', focusedCard)
     } else if (event.key === 'ArrowRight') {
       if (focusedCard < board.height * board.width - 1) {
         removeFocus(focusedCard)
         focusedCard += 1
         focusCard(focusedCard)
       }
-      console.log('Arrow key pressed:', event.key)
-      console.log('focused card:', focusedCard)
     } else if (event.key === 'Enter') {
       const focusedCardElement = memoryGameContainer.children[focusedCard]
-      console.log('Arrow key pressed:', event.key)
       if (!focusedCardElement.classList.contains('hidden')) {
         removeFocus(focusedCard)
         handleCardClick(focusedCard)
@@ -166,7 +157,6 @@ document.addEventListener('DOMContentLoaded', function () {
   function revealCard (position) {
     const card = memoryGameContainer.children[position]
     const imageNumber = board.images[position]
-    console.log(`Revealing card at position ${position}`)
 
     const imgElement = card.querySelector('img')
     imgElement.src = `./image/${imageNumber}.png`

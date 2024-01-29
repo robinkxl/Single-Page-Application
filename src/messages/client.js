@@ -9,15 +9,12 @@
 
   // Connect to the server as soon as the window is opened
 
-  console.log('Connecting to: ' + url)
   const websocket = new WebSocket(url)
 
   websocket.onopen = function () {
-    console.log('The websocket is now open')
   }
 
   websocket.onmessage = function (event) {
-    console.log('Receiving message: ' + event.data)
     const messageObject = JSON.parse(event.data)
     if (messageObject.type === 'message') {
       displayMessage(messageObject)
@@ -25,7 +22,6 @@
   }
 
   websocket.onclose = function () {
-    console.log('The websocket is now closed.')
   }
 
   /**
@@ -84,10 +80,8 @@
     }
 
     if (!websocket || websocket.readyState === 3) {
-      console.log('The websocket is not connected to a server.')
     } else {
       websocket.send(JSON.stringify(messageJson))
-      console.log('Sending message: ' + messageText)
     }
   })
 
@@ -95,7 +89,6 @@
    * Close the connection to the server when the window is closed.
    */
   function handleClose () {
-    console.log('Closing websocket.')
     websocket.close()
   }
 

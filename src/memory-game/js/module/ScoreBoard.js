@@ -48,7 +48,6 @@ export default class ScoreBoard {
     if (this.#top1x4Player === null) {
       return true
     }
-    console.log(score <= this.#top1x4Player.score)
     return score <= this.#top1x4Player.score
   }
 
