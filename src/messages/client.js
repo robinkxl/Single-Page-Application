@@ -6,7 +6,6 @@
   const submit = document.getElementById('submit')
   const sendMessage = document.getElementById('send_message')
   const message = document.getElementById('message')
-  const output = document.getElementById('output')
 
   // Connect to the server as soon as the window is opened
 
@@ -37,23 +36,21 @@
     const now = new Date()
     const timestamp = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })
 
-    const messageContainer = document.getElementById('output');
+    const messageContainer = document.getElementById('output')
 
     // Create a new message element
-    const messageElement = document.createElement('div');
-    messageElement.innerHTML = `<username>${messageObject.username}</username><br><div id="message_box"><message_text>${messageObject.data}</message_text><timestamp>${timestamp}</timestamp></div><br>`;
+    const messageElement = document.createElement('div')
+    messageElement.innerHTML = `<username>${messageObject.username}</username><br><div id="message_box"><message_text>${messageObject.data}</message_text><timestamp>${timestamp}</timestamp></div><br>`
 
     // Append the new message element
-    messageContainer.appendChild(messageElement);
+    messageContainer.appendChild(messageElement)
 
     // Create an empty element for scrolling
-    const emptyElement = document.createElement('div');
-    messageContainer.appendChild(emptyElement);
+    const emptyElement = document.createElement('div')
+    messageContainer.appendChild(emptyElement)
 
     // Scroll to the latest message
-    emptyElement.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'end' });
-
-
+    emptyElement.scrollIntoView({ behavior: 'smooth', block: 'end', inline: 'end' })
   }
 
   /**

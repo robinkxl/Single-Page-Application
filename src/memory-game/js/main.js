@@ -36,7 +36,11 @@ document.addEventListener('DOMContentLoaded', function () {
     // Show the game board
     memoryGameContainer.style.display = 'grid'
 
-    function handleKeyboardInput(event) {
+    /**
+     * Handle any keyboard key being pressed.
+     * @param {KeyboardEvent} event the keyboard event
+     */
+    function handleKeyboardInput (event) {
       // if any key is clicked focus the first hidden card on the board
       if (focusedCard === null) {
         for (let position = 0; position < height * width; position++) {
@@ -58,8 +62,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         console.log('Arrow key pressed:', event.key)
         console.log('focused card:', focusedCard)
-      }
-      else if (event.key === 'ArrowDown') {
+      } else if (event.key === 'ArrowDown') {
         if (focusedCard < width * height - width) {
           removeFocus(focusedCard)
           focusedCard += width
@@ -67,8 +70,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         console.log('Arrow key pressed:', event.key)
         console.log('focused card:', focusedCard)
-      }
-      else if (event.key === 'ArrowLeft') {
+      } else if (event.key === 'ArrowLeft') {
         if (focusedCard > 0) {
           removeFocus(focusedCard)
           focusedCard -= 1
@@ -76,8 +78,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         console.log('Arrow key pressed:', event.key)
         console.log('focused card:', focusedCard)
-      }
-      else if (event.key === 'ArrowRight') {
+      } else if (event.key === 'ArrowRight') {
         if (focusedCard < height * width - 1) {
           removeFocus(focusedCard)
           focusedCard += 1
@@ -92,7 +93,7 @@ document.addEventListener('DOMContentLoaded', function () {
      * Add focus to the given card while moving around with the arrow keys.
      * @param {number} position the position of the card
      */
-    function focusCard(position) {
+    function focusCard (position) {
       const card = memoryGameContainer.children[position]
       // Add a class to add focus on the card
       card.classList.add('focused')
@@ -102,7 +103,7 @@ document.addEventListener('DOMContentLoaded', function () {
      * Remove focus from the card while moving away using the arrow keys.
      * @param {number} position  the position of the card
      */
-    function removeFocus(position) {
+    function removeFocus (position) {
       const card = memoryGameContainer.children[position]
       // Remove class that adds focus on the card
       card.classList.remove('focused')
@@ -232,17 +233,16 @@ document.addEventListener('DOMContentLoaded', function () {
       resetGame()
       setupGameBoard(4, 4)
     })
+
+    /**
+     * What to do when the window is closed.
+     */
+    window.addEventListener('beforeunload', function (event) {
+      event.preventDefault()
+      window.removeEventListener('keydown', handleKeyboardInput)
+    })
   }
 
   // Initial setup for the game board
   setupGameBoard(4, 4)
-
-  /**
-   * What to do when the window is closed.
-   */
-  window.addEventListener('beforeunload', function (event) {
-    event.preventDefault()
-    window.removeEventListener('keydown', handleKeyboardInput)
-  })
-
 })
