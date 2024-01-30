@@ -21,18 +21,18 @@ First clone the repository into the directory of your choosing:
 
 ### Start the Quiz Game
 
-To be able to play the Quiz Game inside the PWD you first have to run start it. 
+To be able to play the Quiz Game inside the PWD you first have to start it. 
 
 You can follow the instructions to start the Quiz Game by going to: https://gitlab.lnu.se/1dv528/student/sk224ap/a2-quiz
 
-After you follow those instructions, open the code for the A3 PWD application that you cloned to a local directory earlier, go to `src/js/main.js` and on `line 145` insert the url which the Quiz Game is served from as the second parameter in the createWindow() method. For example, if the served url (of the Quiz Game) is http://localhost:4173/ the line should like this: `createWindow('Quiz', 'http://localhost:4173/', '../img/quiz.png')`
+After you follow those instructions, open the code for the A3 PWD application that you cloned to a local directory earlier, go to `src/js/main.js` and on `line 145` insert the url which the Quiz Game is served from as the second parameter in the createWindow() method. For example, if the served url (of the Quiz Game) is http://localhost:4173/ the line should look like this: `createWindow('Quiz', 'http://localhost:4173/', '../img/quiz.png')`
 
 ### Start the PWD
 
-Then move into the a3-spa repository locally, build, and run the server:
+In a terminal move into the a3-spa directory locally, build, and run the server:
 
 `$ cd a3-spa`\
 `$ npm run build`\
 `$ npm run serve`
 
-Follow the url that the server serves you and add `page.html` at the end. For example, if the you are served the PWD on url http://localhost:5173/ then in your browser you can access the PWD on http://localhost:5173/page.html .
+Follow the url that the server serves you and add `page.html` at the end. For example, if you are served the PWD on the url http://localhost:5173/ then in your browser you can access the PWD at http://localhost:5173/page.html .
