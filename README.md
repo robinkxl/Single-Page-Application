@@ -4,13 +4,23 @@
 
 The application is a Personal Web Desktop (PWD) that comes with three window applications, which are applications that multiple windows can be opened of simultaneously and are independent of each other. Windows  can be opened by clicking on the applications in the bar at the bottom of the PWD.
 
-One of the applications is a Memory Game, where pairs of images are randomly placed face-down and the player has to find all the pairs of the same images.
+### Memory Game
 
-Another application is Messages where users are connected to a server, which broadcasts all the messages that it receives to all connected users.
+One of the applications is a Memory Game, where pairs of images are randomly placed face-down and the player has to find all the pairs of the same images. You can choose between a 1x4, 2x4, or 4x4 sized boards. There is also a score board (extra feature requirement) that shows the user with the least amount of attempts for each board size.
+
+The game can be played either by clicking on the images with a mouse or by moving around the images with the arrow key buttons and pressing the 'enter' button to reveal an image (I could not figure out the issue, I suspect it has to do with clarifying which window is in focus, but before you can start playing using the keyboard you have to mouse click once anywhere within the Memory Game window in which you are playing it). This has to be done every time you are starting a game on a new baord.
+
+
+### Messages
+
+Another application is Messages where users are connected to a server, which broadcasts all the messages that it receives to all connected users. The user should have a username before they can start sending messages but they do not need one to receive them. The user can also change their username at any time (extra feature requirement).
+
+![PWD with Memory Game and Messages](.img/pwd1.png)
+
+### Quiz Game
 
 The last application is a Quiz Game (A2) where the user get's 10 seconds to answer each question and get's the 5 fastest players to answer all the questions get to have their names on the scoreboard.
 
-![PWD with Memory Game and Messages](.img/pwd1.png)
 ![PWD with Quiz Game](.img/pwd2.png)
 
 ## Start the application
