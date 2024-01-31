@@ -129,20 +129,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Create window applications on desktop
 
-  const memoryGameIcon = createIcon('Memory Game', '../img/memorygame.png')
+  const memoryGameIcon = createIcon('Memory Game', 'img/memorygame.png')
   memoryGameIcon.addEventListener('click', function () {
-    createWindow('Memory Game', '../memory-game/page.html', '../img/memorygame.png')
+    createWindow('Memory Game', 'memory-game/page.html', 'img/memorygame.png')
   })
 
-  const messagesIcon = createIcon('Messages', '../img/messages.png')
+  const messagesIcon = createIcon('Messages', '/img/messages.png')
   messagesIcon.addEventListener('click', function () {
-    createWindow('Messages', '../messages/client.html', '../img/messages.png')
+    createWindow('Messages', '/messages/client.html', '/img/messages.png')
   })
 
-  const quizIcon = createIcon('Quiz', '../img/quiz.png')
+  const quizIcon = createIcon('Quiz', '/img/quiz.png')
   quizIcon.addEventListener('click', function () {
     // run the server for the quiz and use the given url
-    createWindow('Quiz', 'http://localhost:4173/', '../img/quiz.png')
+    createWindow('Quiz', 'http://localhost:4173/', '/img/quiz.png')
   })
 
   /**
