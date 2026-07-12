@@ -25,9 +25,7 @@ The last application is a Quiz Game (A2) where the user get's 10 seconds to answ
 
 ## Start the application
 
-First clone the repository into the directory of your choosing:
-
-`$ git clone git@gitlab.lnu.se:1dv528/student/sk224ap/a3-spa.git`
+First clone the repository into the directory of your choosing.
 
 ### Start the Quiz Game
 
